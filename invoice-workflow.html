@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Overdue Invoice Reminders Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --field: #1b3fd0;
+    --field-deep: #122c9a;
+    --paper: #fbf8f1;
+    --paper-edge: #e6dfcd;
+    --ink: #14172b;
+    --ink-soft: #5b6078;
+    --stamp: #e8431f;
+    --paid: #12805c;
+    --lemon: #f5e663;
+    --line: rgba(255,255,255,.22);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #fff; font-family: var(--sans); line-height: 1.5;
+    background: var(--field);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 36px 36px;
+    padding: 36px 20px 56px;
+  }
+  button, select { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--lemon); outline-offset: 3px; }
+  .page { max-width: 1120px; margin: 0 auto; }
+
+  /* header */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+  h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(36px, 6vw, 68px); line-height: .98; letter-spacing: -.03em; margin: 0; max-width: 13ch; }
+  .lede { max-width: 38ch; margin: 0; font-size: 16px; color: #dbe2ff; }
+  .mode { display: inline-flex; margin-top: 14px; background: var(--field-deep); border-radius: 999px; padding: 4px; }
+  .mode button { border: 0; background: transparent; color: #cdd6ff; font-weight: 700; font-size: 14px; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
+  .mode button[aria-pressed="true"] { background: var(--lemon); color: var(--ink); }
+
+  /* stage */
+  .stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+
+  .clients { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .clients button { border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: #fff; padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .clients button:hover { background: rgba(255,255,255,.12); }
+  .clients button[aria-pressed="true"] { background: #fff; color: var(--field); border-color: #fff; }
+
+  /* invoice paper */
+  .invoice {
+    position: relative; background: var(--paper); color: var(--ink); border-radius: 4px; padding: 34px 38px 30px;
+    box-shadow: 0 1px 0 var(--paper-edge), 0 14px 0 -6px var(--paper-edge), 0 26px 40px rgba(5,10,60,.45);
+    overflow: hidden;
+  }
+  .invoice::before { /* perforation */
+    content: ""; position: absolute; left: 0; right: 0; bottom: 78px; border-top: 2px dashed #cfc7b2;
+  }
+  .inv-head { display: flex; justify-content: space-between; gap: 20px; }
+  .biz { font-family: var(--serif); font-weight: 700; font-size: 21px; letter-spacing: -.01em; }
+  .inv-no { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .inv-title { font-family: var(--serif); font-weight: 800; font-size: 40px; letter-spacing: -.03em; text-align: right; line-height: 1; }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 26px 0 20px; }
+  .meta small { display: block; font-size: 12px; color: var(--ink-soft); }
+  .meta b { font-family: var(--mono); font-weight: 500; font-size: 14px; }
+  .lines { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .lines td { padding: 9px 0; border-bottom: 1px solid var(--paper-edge); }
+  .lines td:last-child { text-align: right; font-family: var(--mono); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 104px; }
+  .total span { font-size: 14px; color: var(--ink-soft); }
+  .total b { font-family: var(--serif); font-size: 34px; letter-spacing: -.02em; }
+
+  .stamp {
+    position: absolute; right: 34px; bottom: 100px; transform: rotate(-9deg);
+    border: 4px solid var(--stamp); color: var(--stamp); border-radius: 8px; padding: 4px 16px 2px;
+    font-family: var(--serif); font-weight: 800; font-size: 34px; letter-spacing: .02em; text-transform: uppercase;
+    opacity: .9; mix-blend-mode: multiply; pointer-events: none; white-space: nowrap;
+  }
+  .stamp.due { color: var(--ink-soft); border-color: var(--ink-soft); opacity: .6; }
+  .stamp.paid { color: var(--paid); border-color: var(--paid); }
+  .stamp.slam { animation: slam .32s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes slam { from { transform: rotate(-9deg) scale(1.9); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: .9; } }
+
+  .sheetrow { position: relative; margin-top: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); display: flex; gap: 8px 18px; flex-wrap: wrap; }
+  .sheetrow b { color: var(--ink); font-weight: 500; }
+  .sheetrow .lab { color: var(--ink-soft); }
+
+  /* timeline */
+  .timeline { margin-top: 30px; }
+  .tl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .day { font-family: var(--serif); font-weight: 800; font-size: 30px; letter-spacing: -.02em; }
+  .day small { font-family: var(--sans); font-weight: 500; font-size: 14px; color: #cdd6ff; letter-spacing: 0; margin-left: 6px; }
+  .tl-actions { display: flex; gap: 8px; }
+  .pill { border: 0; border-radius: 999px; background: var(--lemon); color: var(--ink); font-weight: 700; font-size: 13.5px; padding: 8px 16px; cursor: pointer; }
+  .pill.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
+  .pill:hover { filter: brightness(1.06); }
+  .pill:disabled { opacity: .45; cursor: default; }
+
+  .track { position: relative; height: 62px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: 4px; width: 100%; height: 28px; background: transparent; margin: 0; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; }
+  input[type=range]::-moz-range-track { height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--lemon); border: 4px solid var(--ink); }
+  input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--lemon); border: 4px solid var(--ink); }
+  .mark { position: absolute; top: 30px; transform: translateX(-50%); text-align: center; font-size: 12px; font-weight: 700; color: #aab6f5; transition: color .2s; width: 76px; line-height: 1.25; }
+  .mark::before { content: ""; display: block; width: 2px; height: 10px; background: currentColor; margin: 0 auto 3px; }
+  .mark.on { color: var(--lemon); }
+  .mark.off { color: #aab6f5; }
+
+  /* outbox */
+  .outbox h2 { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: -.02em; margin: 0 0 4px; }
+  .outbox > p { margin: 0 0 14px; font-size: 14px; color: #dbe2ff; }
+  .selects { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .selects label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #dbe2ff; }
+  .selects select { background: var(--field-deep); color: #fff; border: 1.5px solid rgba(255,255,255,.4); border-radius: 8px; padding: 6px 10px; font-size: 13.5px; font-weight: 600; }
+  .log { display: flex; flex-direction: column; gap: 12px; min-height: 120px; }
+  .empty { border: 2px dashed rgba(255,255,255,.4); border-radius: 12px; padding: 22px 18px; font-size: 14.5px; color: #dbe2ff; }
+  .msg { background: #fff; color: var(--ink); border-radius: 12px; padding: 14px 16px 14px 18px; position: relative; border-left: 6px solid var(--field-deep); box-shadow: 0 6px 18px rgba(5,10,60,.28); }
+  .msg.f2 { border-left-color: #c78a00; }
+  .msg.f3 { border-left-color: var(--stamp); }
+  .msg.you { background: var(--lemon); border-left-color: var(--ink); }
+  .msg.new { animation: rise .35s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+  .msg-top { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-soft); font-family: var(--mono); }
+  .msg h3 { font-family: var(--serif); font-size: 17px; margin: 4px 0 4px; letter-spacing: -.01em; }
+  .msg p { margin: 0; font-size: 13.5px; color: #323650; }
+  .after-note { margin-top: 22px; font-size: 13.5px; color: #dbe2ff; }
+  .after-note b { color: #fff; }
+
+  .foot { margin-top: 40px; padding-top: 16px; border-top: 1.5px solid rgba(255,255,255,.4); display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; font-size: 13.5px; color: #dbe2ff; }
+  .foot b { color: #fff; }
+
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; }
+    .invoice { padding: 26px 22px 24px; }
+    .stamp { font-size: 26px; right: 18px; bottom: 96px; }
+    .inv-title { font-size: 30px; }
+    .meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    body { padding: 22px 14px 40px; }
+    .mark { width: 54px; font-size: 11px; }
+    .tl-top { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div>
+      <h1>Unpaid invoices that chase themselves.</h1>
+      <div class="mode" role="group" aria-label="Compare">
+        <button type="button" id="mAuto" aria-pressed="true">Automated</button>
+        <button type="button" id="mManual" aria-pressed="false">Manual (no system)</button>
+      </div>
+    </div>
+    <p class="lede">Drag the slider to move time forward after an invoice's due date. Watch what gets sent, and what your tracker records, without you lifting a finger.</p>
+  </header>
+
+  <div class="stage">
+    <section aria-label="Invoice">
+      <div class="clients" id="clients" role="group" aria-label="Choose an invoice"></div>
+
+      <article class="invoice" id="invoice">
+        <div class="inv-head">
+          <div>
+            <div class="biz">Your Business Name</div>
+            <div class="inv-no" id="invNo">Invoice #1042</div>
+          </div>
+          <div class="inv-title">Invoice</div>
+        </div>
+        <div class="meta">
+          <div><small>Billed to</small><b id="client">Harbor &amp; Co.</b></div>
+          <div><small>Issued</small><b id="issued">Nov 10</b></div>
+          <div><small>Due</small><b id="due">Nov 24</b></div>
+        </div>
+        <table class="lines" aria-label="Line items">
+          <tr><td id="line1">Project work</td><td id="amt1">$1,000</td></tr>
+          <tr><td>Expenses</td><td id="amt2">$200</td></tr>
+        </table>
+        <div class="total"><span>Amount due</span><b id="total">$1,200</b></div>
+        <div class="stamp due" id="stamp">Due</div>
+        <div class="sheetrow" id="sheetrow" aria-label="Your tracker row"></div>
+      </article>
+
+      <div class="timeline">
+        <div class="tl-top">
+          <div class="day" id="dayLabel">Due today</div>
+          <div class="tl-actions">
+            <button type="button" class="pill" id="play">▶ Play 3 weeks</button>
+            <button type="button" class="pill ghost" id="paidBtn">Client pays</button>
+            <button type="button" class="pill ghost" id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="track">
+          <input type="range" id="slider" min="0" max="21" value="0" aria-label="Days after the due date" />
+          <div class="mark" data-d="1">Day 1<br>friendly</div>
+          <div class="mark" data-d="8">Day 8<br>firm</div>
+          <div class="mark" data-d="15">Day 15<br>final + alert</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="outbox" aria-label="What the workflow sent">
+      <h2>What went out</h2>
+      <p id="outSub">Runs every morning at 8:00. Each reminder is sent once.</p>
+      <div class="selects">
+        <label>Tracker
+          <select id="tracker"><option>Google Sheets</option><option>Airtable</option><option>Notion</option></select>
+        </label>
+        <label>Send by
+          <select id="channel"><option>Email</option><option>SMS</option><option>WhatsApp</option></select>
+        </label>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <p class="after-note"><b>Flexible tool stack:</b> these apps are examples. Any platforms you prefer can be connected to do the same job.</p>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span><b>You stay in control.</b> Wording, timing and escalation rules are yours.</span>
+    <span>Built for Notion Embeds</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var CLIENTS = [
+    { name: "Harbor & Co.",  first: "Dana",  no: "#1042", issued: "Nov 10", dueDate: new Date(2026, 10, 24), l1: "Project work",     a1: 1000, a2: 200 },
+    { name: "Lumen Design",  first: "Priya", no: "#1038", issued: "Nov 4",  dueDate: new Date(2026, 10, 18), l1: "Monthly retainer", a1: 700,  a2: 150 },
+    { name: "Orchard Group", first: "Tom",   no: "#1031", issued: "Oct 28", dueDate: new Date(2026, 10, 11), l1: "Consulting",       a1: 2100, a2: 300 }
+  ];
+  var STEPS = [
+    { d: 1,  cls: "f1", subj: "Friendly reminder: invoice ",  body: "A quick reminder that invoice {no} for {amt} was due on {due}. If it is already on its way, thank you!" },
+    { d: 8,  cls: "f2", subj: "Second reminder: invoice ",    body: "Invoice {no} for {amt} is now {days} days overdue. Please arrange payment this week, or reply if there is an issue." },
+    { d: 15, cls: "f3", subj: "Final notice: invoice ",       body: "Invoice {no} for {amt} is {days} days overdue. Please pay today or contact me directly." }
+  ];
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var cur = 0, day = 0, paidDay = null, manual = false, timer = null, shown = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  function fmt(c, add) { var d = new Date(c.dueDate.getTime()); d.setDate(d.getDate() + add); return MONTHS[d.getMonth()] + " " + d.getDate(); }
+  function fill(t, c, dd) { return t.replace("{no}", c.no).replace("{amt}", money(c.a1 + c.a2)).replace("{due}", fmt(c, 0)).replace("{days}", dd); }
+
+  function sentSteps() {
+    if (manual) return [];
+    var eff = paidDay === null ? day : Math.min(day, paidDay - 1);
+    return STEPS.filter(function (s) { return s.d <= eff; });
+  }
+
+  function buildClients() {
+    $("clients").innerHTML = CLIENTS.map(function (c, i) {
+      return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + c.name + "</button>";
+    }).join("");
+  }
+
+  function renderInvoice() {
+    var c = CLIENTS[cur];
+    $("invNo").textContent = "Invoice " + c.no;
+    $("client").textContent = c.name;
+    $("issued").textContent = c.issued;
+    $("due").textContent = fmt(c, 0);
+    $("line1").textContent = c.l1;
+    $("amt1").textContent = money(c.a1);
+    $("amt2").textContent = money(c.a2);
+    $("total").textContent = money(c.a1 + c.a2);
+  }
+
+  function render() {
+    var c = CLIENTS[cur], sent = sentSteps();
+    var isPaid = paidDay !== null && day >= paidDay;
+    // day label
+    $("dayLabel").innerHTML = day === 0 ? "Due today" : ("Day " + day + "<small>" + fmt(c, day) + ", overdue</small>");
+    // stamp
+    var st = $("stamp"), label, cls;
+    if (isPaid) { label = "Paid"; cls = "stamp paid"; }
+    else if (day >= 15) { label = "Final notice"; cls = "stamp"; }
+    else if (day >= 1) { label = "Overdue"; cls = "stamp"; }
+    else { label = "Due"; cls = "stamp due"; }
+    if (st.textContent !== label) { st.textContent = label; st.className = cls + " slam"; } else { st.className = cls; }
+    // marks
+    Array.prototype.forEach.call(document.querySelectorAll(".mark"), function (m) {
+      var d = Number(m.getAttribute("data-d"));
+      m.style.left = (d / 21 * 100) + "%";
+      m.className = "mark" + (sent.some(function (s) { return s.d === d; }) ? " on" : "");
+    });
+    // slider
+    $("slider").value = day;
+    // sheet row
+    var last = sent.length ? fmt(c, sent[sent.length - 1].d) : "-";
+    var status = isPaid ? "Paid" : "Unpaid";
+    $("sheetrow").innerHTML =
+      '<span><span class="lab">' + $("tracker").value + ' row · Status </span><b>' + status + "</b></span>" +
+      '<span><span class="lab">Reminder stage </span><b>' + sent.length + "</b></span>" +
+      '<span><span class="lab">Last reminded </span><b>' + last + "</b></span>";
+    // log
+    var html = "";
+    var ch = $("channel").value;
+    if (manual) {
+      html = '<div class="empty">Nothing sent. The invoice is ' + day + ' day' + (day === 1 ? "" : "s") + ' late and depends on someone remembering to chase it.' + (isPaid ? "" : " Still unpaid.") + "</div>";
+    } else if (!sent.length) {
+      html = '<div class="empty">Quiet so far. The first reminder goes out on day 1 if the invoice is still unpaid.</div>';
+    } else {
+      var items = [];
+      sent.forEach(function (s, i) {
+        var dd = s.d; // days overdue at send
+        items.push({ cls: s.cls, top: ch + " · Day " + s.d + ", 8:00 AM", h: ch === "Email" ? s.subj + c.no.replace("#", "#") : "Reminder to " + c.name, b: "Hi " + c.first + ", " + fill(s.body, c, dd).replace(/^A quick/, "a quick").replace(/^Invoice/, "invoice"), n: i });
+        if (s.d === 15) items.push({ cls: "you", top: "Alert to you · Day 15", h: c.name + " is 15 days overdue", b: "Final notice sent for " + c.no + ". Time for a personal follow-up.", n: i + 0.5 });
+      });
+      items.reverse();
+      html = items.map(function (m, i) {
+        var isNew = (i === 0 && sent.length > shown);
+        return '<div class="msg ' + m.cls + (isNew ? " new" : "") + '"><div class="msg-top"><span>' + m.top + '</span><span>sent</span></div><h3>' + m.h + "</h3><p>" + m.b + "</p></div>";
+      }).join("");
+      if (isPaid) html = '<div class="msg new" style="border-left-color:var(--paid)"><div class="msg-top"><span>Day ' + paidDay + '</span><span>paid</span></div><h3>Payment received, chasing stopped</h3><p>Status changed to Paid, so no further reminders will go out.</p></div>' + html;
+    }
+    shown = sent.length;
+    $("log").innerHTML = html;
+    $("paidBtn").disabled = paidDay !== null || day === 0;
+  }
+
+  function stop() { if (timer) { clearInterval(timer); timer = null; } $("play").textContent = "▶ Play 3 weeks"; }
+  function play() {
+    if (timer) { stop(); return; }
+    if (day >= 21) { day = 0; paidDay = null; shown = 0; }
+    $("play").textContent = "❚❚ Pause";
+    timer = setInterval(function () { if (day >= 21) { stop(); return; } day++; render(); }, 450);
+  }
+  function reset() { stop(); day = 0; paidDay = null; shown = 0; render(); }
+
+  $("clients").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b) return;
+    cur = Number(b.getAttribute("data-i")); stop(); day = 0; paidDay = null; shown = 0; buildClients(); renderInvoice(); render();
+  });
+  $("slider").addEventListener("input", function (e) {
+    stop(); var v = Number(e.target.value);
+    if (paidDay !== null && v < paidDay) paidDay = null;
+    day = v; render();
+  });
+  $("play").addEventListener("click", play);
+  $("reset").addEventListener("click", reset);
+  $("paidBtn").addEventListener("click", function () { stop(); paidDay = day; render(); });
+  $("tracker").addEventListener("change", render);
+  $("channel").addEventListener("change", render);
+  function setMode(m) {
+    manual = m; shown = 0;
+    $("mAuto").setAttribute("aria-pressed", String(!m));
+    $("mManual").setAttribute("aria-pressed", String(m));
+    render();
+  }
+  $("mAuto").addEventListener("click", function () { setMode(false); });
+  $("mManual").addEventListener("click", function () { setMode(true); });
+
+  buildClients(); renderInvoice(); render();
+})();
+</script>
+</body>
+</html>
