@@ -1,0 +1,445 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Favourites to drafts</title>
+<meta name="claude:search" content="A one-page visual explainer of a photographer's idea: heart favourite photos in a gallery, have them collected, get captions drafted in the photographer's own voice, review and approve them, then schedule to social media. Click through five film-frame steps, try the hearts and the approve button. Concept preview with example photos and wording, not a live product.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a roll of film. Five numbered frames you click through, each opening onto a small example screen. Safelight red marks only the things the photographer decides. */
+:root{
+  --bg:#F2F4F6;
+  --surface:#FFFFFF;
+  --soft:#E5EAEE;
+  --ink:#14202B;
+  --muted:#566673;
+  --line:#D6DDE3;
+  --accent:#C93A22;
+  --on-accent:#FFFFFF;
+  --ok:#2A7650;
+  --strip:#0C131A;
+  --hole:var(--bg);
+  --chip:rgba(255,255,255,.92);
+  --chip-ink:#14202B;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D151C;--surface:#16212A;--soft:#1E2B36;--ink:#EDF1F4;--muted:#9AA8B3;--line:#2A3844;
+    --accent:#F2745A;--on-accent:#1B0B07;--ok:#62C493;--strip:#05090C;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D151C;--surface:#16212A;--soft:#1E2B36;--ink:#EDF1F4;--muted:#9AA8B3;--line:#2A3844;
+  --accent:#F2745A;--on-accent:#1B0B07;--ok:#62C493;--strip:#05090C;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;border-bottom:1px solid var(--line)}
+.top strong{font-family:var(--display);font-size:1.05rem;letter-spacing:-.01em}
+.badge{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+h1{font-size:clamp(2.4rem,5.6vw,4.1rem);line-height:1.03}
+.lede{margin-top:20px;font-size:1.125rem;color:var(--muted);max-width:34em}
+.hero-art{position:relative;padding:0 0 38px 0;max-width:420px;width:100%;justify-self:center}
+.hero-art .photo{aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(10,20,30,.18)}
+.photo svg,.tile svg{display:block;width:100%;height:100%}
+.hero-art .heart-badge{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.hero-art .caption{position:absolute;right:-8px;bottom:0;width:78%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:0 12px 30px rgba(10,20,30,.14)}
+.caption .mono{color:var(--muted);display:block;margin-bottom:6px}
+.caption p{font-size:.9rem;line-height:1.5}
+.ic{width:18px;height:18px;fill:currentColor}
+
+/* section heads */
+.sec{padding-block:clamp(28px,5vw,56px)}
+.sec-head{display:grid;gap:10px;margin-bottom:28px;max-width:38em}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1}
+.sec-head p{color:var(--muted)}
+
+/* film strip */
+.strip{background:var(--strip);border-radius:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(164px,1fr);gap:8px;min-width:max-content;padding:26px 14px;
+  background:
+   repeating-linear-gradient(90deg,var(--hole) 0 12px,transparent 12px 26px) 0 8px/100% 8px no-repeat,
+   repeating-linear-gradient(90deg,var(--hole) 0 12px,transparent 12px 26px) 0 calc(100% - 16px)/100% 8px no-repeat,
+   var(--strip)}
+.frame{scroll-snap-align:start;text-align:left;background:var(--soft);border:0;border-radius:4px;padding:14px 14px 16px;display:grid;gap:6px;align-content:start;min-width:0;opacity:.78;transition:opacity .15s,background-color .15s}
+.frame:hover{opacity:1}
+.frame[aria-selected="true"]{background:var(--surface);opacity:1;box-shadow:inset 0 3px 0 var(--accent)}
+.frame .no{font-family:var(--mono);font-size:.8rem;color:var(--accent);font-weight:500;letter-spacing:.06em}
+.frame b{font-family:var(--display);font-size:1.02rem;line-height:1.2;font-weight:600}
+.frame span.sub{font-size:.8125rem;color:var(--muted);line-height:1.4}
+.who{display:inline-block;font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* stage */
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,56px);align-items:center;padding-top:36px}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.15;margin:8px 0 14px}
+.panel .copy p{color:var(--muted);max-width:30em}
+.decide{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.9375rem}
+.decide b{color:var(--accent);font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;display:block;margin-bottom:2px}
+.aside{margin-top:14px;font-size:.875rem;color:var(--muted);background:var(--soft);border-radius:6px;padding:10px 12px}
+.controls{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:9px 16px;font-weight:500;font-size:.9375rem;transition:border-color .15s}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--on-accent)}
+.step-count{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:4px}
+
+/* example screens */
+.screen{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 14px 34px rgba(10,20,30,.08);min-width:0}
+.screen-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:.875rem}
+.screen-bar span{color:var(--muted)}
+.screen-note{margin-top:12px;font-size:.8125rem;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden}
+.heart{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);color:var(--chip-ink);display:grid;place-items:center;padding:0}
+.heart[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.heart .ic{fill:none;stroke:currentColor;stroke-width:2}
+.heart[aria-pressed="true"] .ic{fill:currentColor}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:.875rem}
+.row .th{width:44px;height:44px;border-radius:3px;overflow:hidden}
+.row .name{font-family:var(--mono);font-size:.8125rem;overflow-wrap:anywhere}
+.pill{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:var(--soft);color:var(--ok);white-space:nowrap}
+.row.skip{opacity:.7;border-style:dashed}
+.row.skip .pill{color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.seg button{border:0;background:transparent;padding:7px 14px;font-size:.875rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.voice{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.voice .tile{aspect-ratio:4/5}
+.voice p.cap{font-size:1rem;line-height:1.55}
+.voice p.cap[hidden]{display:none}
+.src{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.8125rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--soft);color:var(--muted)}
+.draft{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.draft label{display:block;margin-bottom:6px;color:var(--muted)}
+.draft textarea{width:100%;min-height:104px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);color:var(--ink);font:400 .9375rem/1.5 var(--body)}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.status{margin-top:12px;font-size:.875rem;color:var(--muted);min-height:1.4em}
+.status.good{color:var(--ok);font-weight:500}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+.slot .tile{aspect-ratio:1/1;border-radius:0}
+.slot div.meta{padding:8px 10px;font-size:.8125rem}
+.slot b{display:block;font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.slot span{color:var(--muted)}
+
+/* platforms */
+.tools{margin-top:16px}
+.tools b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);margin-bottom:8px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{background:var(--soft);border-radius:4px;padding:3px 10px;font-size:.875rem;font-weight:500}
+.tools p{margin-top:8px;font-size:.8125rem}
+.aside b{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink);margin-bottom:6px}
+.plainlist{margin:0;padding-left:18px;display:grid;gap:4px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.split > div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:.9375rem;line-height:1.5}
+.split b{display:block;font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--accent);margin-bottom:4px}
+.split > div + div b{color:var(--muted)}
+
+/* closing */
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.card h3{font-size:1.4rem;margin-bottom:6px}
+.card > p{color:var(--muted);margin-bottom:16px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start}
+.checks li::before{content:"\2713";color:var(--accent);font-weight:700}
+.checks.plain li::before{content:"\2022";color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin-top:24px;padding-block:24px 40px;color:var(--muted);font-size:.8125rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:340px;justify-self:start}
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .close{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:440px){
+  .voice,.draft{grid-template-columns:72px minmax(0,1fr)}
+  .week{grid-template-columns:minmax(0,1fr)}
+  .slot{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center}
+  .slot .tile{aspect-ratio:1/1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C59A"/><stop offset="1" stop-color="#D98A8F"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5E5CC"/><stop offset="1" stop-color="#86AF92"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4878"/><stop offset="1" stop-color="#E2A890"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E1EE"/><stop offset="1" stop-color="#B3A9CC"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5E1A6"/><stop offset="1" stop-color="#D8A058"/></linearGradient>
+    <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4DCE0"/><stop offset="1" stop-color="#6A9AA4"/></linearGradient>
+    <g id="sc1"><rect width="120" height="150" fill="url(#g1)"/><circle cx="84" cy="52" r="14" fill="#FFE6BE"/><path d="M0 104 Q30 84 62 98 T120 94 V150 H0Z" fill="#6B4A52"/><path d="M0 120 Q40 104 80 118 T120 112 V150 H0Z" fill="#3E2B3A"/><circle cx="50" cy="78" r="6" fill="#2A1E2B"/><rect x="44" y="85" width="12" height="30" rx="6" fill="#2A1E2B"/><circle cx="67" cy="75" r="6" fill="#2A1E2B"/><rect x="61" y="82" width="12" height="33" rx="6" fill="#2A1E2B"/></g>
+    <g id="sc2"><rect width="120" height="150" fill="url(#g2)"/><path d="M26 150 V70 a34 34 0 0 1 68 0 V150Z" fill="#F4EFE6"/><circle cx="60" cy="96" r="7" fill="#3B5443"/><rect x="52" y="105" width="16" height="45" rx="8" fill="#3B5443"/><circle cx="22" cy="132" r="9" fill="#F1B7BE"/><circle cx="34" cy="140" r="8" fill="#F6D58C"/><circle cx="98" cy="134" r="9" fill="#F6D58C"/><circle cx="108" cy="142" r="8" fill="#F1B7BE"/></g>
+    <g id="sc3"><rect width="120" height="150" fill="url(#g3)"/><circle cx="34" cy="40" r="11" fill="#F7E9D2"/><path d="M0 118 L18 92 L36 114 L58 84 L82 116 L100 96 L120 120 V150 H0Z" fill="#232B4B"/><circle cx="72" cy="104" r="6" fill="#141A30"/><rect x="66" y="111" width="12" height="30" rx="6" fill="#141A30"/></g>
+    <g id="sc4"><rect width="120" height="150" fill="url(#g4)"/><circle cx="60" cy="58" r="30" fill="#F6F2FA" opacity=".7"/><circle cx="40" cy="84" r="7" fill="#4A3F63"/><rect x="33" y="92" width="14" height="42" rx="7" fill="#4A3F63"/><circle cx="80" cy="82" r="7" fill="#4A3F63"/><rect x="73" y="90" width="14" height="44" rx="7" fill="#4A3F63"/><circle cx="60" cy="104" r="5" fill="#6B5F88"/><rect x="55" y="110" width="10" height="24" rx="5" fill="#6B5F88"/></g>
+    <g id="sc5"><rect width="120" height="150" fill="url(#g5)"/><path d="M0 96 Q30 86 60 94 T120 90 V150 H0Z" fill="#C98C45"/><path d="M0 114 Q40 104 80 112 T120 108 V150 H0Z" fill="#A86C2E"/><circle cx="60" cy="86" r="6" fill="#4B2F18"/><rect x="54" y="93" width="12" height="32" rx="6" fill="#4B2F18"/><circle cx="96" cy="40" r="12" fill="#FFF2CC"/></g>
+    <g id="sc6"><rect width="120" height="150" fill="url(#g6)"/><rect x="16" y="22" width="34" height="60" rx="2" fill="#E9F3F4" opacity=".85"/><rect x="62" y="22" width="34" height="60" rx="2" fill="#E9F3F4" opacity=".85"/><rect x="0" y="112" width="120" height="38" fill="#3F6A74"/><circle cx="60" cy="90" r="7" fill="#1F3C43"/><rect x="52" y="98" width="16" height="36" rx="8" fill="#1F3C43"/></g>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.8-9.6-9.7C1 7.3 3.1 4 6.4 4c2.2 0 4.1 1.3 5.6 3.4C13.5 5.3 15.4 4 17.6 4c3.3 0 5.4 3.300 4 6.800-2 4.900-9.600 9.700-9.600 9.700z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <strong>Favourites to drafts</strong>
+    <span class="mono badge">Concept preview, not built yet</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">A little less admin, more time behind the camera</p>
+      <h1 style="margin-top:14px">Pick your favourites. Get posts ready to review.</h1>
+      <p class="lede">You already heart your best photos in your gallery. This is a picture of how those hearts could turn into social media drafts, written in your voice, waiting for your yes.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="photo"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice"><use href="#sc1"/></svg>
+        <div class="heart-badge"><svg class="ic" style="fill:currentColor"><use href="#heart"/></svg></div></div>
+      <div class="caption"><span class="mono">Draft for your review</span><p>The quiet minute before it all began. Soft light, steady hands, and a very big day ahead.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how">
+    <div class="sec-head">
+      <p class="eyebrow">How it would work</p>
+      <h2 id="how">Five steps, and you make every decision.</h2>
+      <p>Click a frame to see what happens. Photos and wording on this page are examples.</p>
+    </div>
+
+    <div class="strip">
+      <div class="reel" role="tablist" aria-label="The five steps">
+        <button class="frame" role="tab" id="t0" aria-controls="p0" aria-selected="true"><span class="no">01</span><b>Favourite</b><span class="sub">Heart the photos you love</span><span class="who">You</span></button>
+        <button class="frame" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><span class="no">02</span><b>Collect</b><span class="sub">Hearted photos are gathered</span><span class="who">Automatic</span></button>
+        <button class="frame" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="no">03</span><b>Write</b><span class="sub">Captions drafted in your voice</span><span class="who">Writing assistant</span></button>
+        <button class="frame" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="no">04</span><b>Review</b><span class="sub">Edit, approve or skip</span><span class="who">You</span></button>
+        <button class="frame" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="no">05</span><b>Schedule</b><span class="sub">Approved posts go out on time</span><span class="who">You choose</span></button>
+      </div>
+    </div>
+
+    <!-- 01 -->
+    <div class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
+      <div class="copy">
+        <p class="eyebrow">Frame 01</p>
+        <h3>You favourite photos, the way you already do.</h3>
+        <p>Open the gallery you deliver from and heart the images you would be proud to post. Nothing about how you work changes.</p>
+        <div class="split"><div><b>You</b>Heart the photos you would be proud to post.</div><div><b>On its own</b>Nothing yet. It waits for your picks.</div></div>
+        <div class="decide"><b>Your decision</b>Which photos are worth sharing.</div>      </div>
+      <div class="screen">
+        <div class="screen-bar"><strong>Example gallery</strong><span class="mono" id="favCount">3 favourites</span></div>
+        <div class="tiles">
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc1"/></svg><button class="heart" aria-pressed="true" aria-label="Favourite photo 1"><svg class="ic" viewBox="0 0 24 24"><use href="#heart"/></svg></button></div>
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc2"/></svg><button class="heart" aria-pressed="false" aria-label="Favourite photo 2"><svg class="ic" viewBox="0 0 24 24"><use href="#heart"/></svg></button></div>
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc3"/></svg><button class="heart" aria-pressed="true" aria-label="Favourite photo 3"><svg class="ic" viewBox="0 0 24 24"><use href="#heart"/></svg></button></div>
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc4"/></svg><button class="heart" aria-pressed="false" aria-label="Favourite photo 4"><svg class="ic" viewBox="0 0 24 24"><use href="#heart"/></svg></button></div>
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc5"/></svg><button class="heart" aria-pressed="true" aria-label="Favourite photo 5"><svg class="ic" viewBox="0 0 24 24"><use href="#heart"/></svg></button></div>
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc6"/></svg><button class="heart" aria-pressed="false" aria-label="Favourite photo 6"><svg class="ic" viewBox="0 0 24 24"><use href="#heart"/></svg></button></div>
+        </div>
+        <p class="screen-note">Try it: tap a heart.</p>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+      <div class="copy">
+        <p class="eyebrow">Frame 02</p>
+        <h3>The favourites are collected for you.</h3>
+        <p>Think of it as a hand-off folder. Your favourites end up in one shared online folder. The automation watches that folder, and each new photo that lands there starts the next steps. Photos are sorted by session and duplicates are skipped.</p>
+        <div class="aside"><b>How favourites reach the folder</b><ul class="plainlist"><li>From Lightroom: export your picks straight into the synced folder.</li><li>From a gallery such as Pixieset: download the favourited photos and drop them in.</li><li>Later: if your gallery can send favourites on its own, this step goes away.</li></ul></div>
+        <div class="decide"><b>Your decision</b>None once the photos are in the folder. The rest runs by itself.</div>      </div>
+      <div class="screen">
+        <div class="screen-bar"><strong>Shared folder / Social drafts / Example</strong><span class="mono">3 photos</span></div>
+        <div class="list">
+          <div class="row"><div class="th"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" width="44" height="44" aria-hidden="true"><use href="#sc1"/></svg></div><span class="name">IMG_0142.jpg</span><span class="pill">Collected</span></div>
+          <div class="row"><div class="th"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" width="44" height="44" aria-hidden="true"><use href="#sc3"/></svg></div><span class="name">IMG_0188.jpg</span><span class="pill">Collected</span></div>
+          <div class="row"><div class="th"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" width="44" height="44" aria-hidden="true"><use href="#sc5"/></svg></div><span class="name">IMG_0231.jpg</span><span class="pill">Collected</span></div>
+          <div class="row skip"><div class="th"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" width="44" height="44" aria-hidden="true"><use href="#sc1"/></svg></div><span class="name">IMG_0142.jpg</span><span class="pill">Duplicate, skipped</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="copy">
+        <p class="eyebrow">Frame 03</p>
+        <h3>Captions are drafted in your voice.</h3>
+        <p>The writing assistant is taught with your blog posts, your past captions and the way you talk to clients. It drafts a caption for each photo and changes its tone to suit the kind of client, so a wedding sounds different from a family session.</p>
+        <div class="split"><div><b>You</b>Share your blog posts and past captions once.</div><div><b>On its own</b>Writes a draft caption for every photo, matched to the session type.</div></div>
+        <div class="decide"><b>Your decision</b>What your voice sounds like. You choose the writing it learns from.</div>      </div>
+      <div class="screen">
+        <div class="seg" role="group" aria-label="Client type">
+          <button type="button" data-voice="0" aria-pressed="true">Weddings</button>
+          <button type="button" data-voice="1" aria-pressed="false">Families</button>
+        </div>
+        <div class="voice">
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" id="voiceArt" aria-hidden="true"><use href="#sc3"/></svg></div>
+          <div>
+            <p class="cap" data-cap="0">The quiet minute before the ceremony, when it all finally feels real.</p>
+            <p class="cap" data-cap="1" hidden>Saturday morning, nobody sitting still, and not one frame I would change.</p>
+          </div>
+        </div>
+        <div class="src"><span class="tag">Example wording</span><span>Real drafts would sound like you, not like this.</span></div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <div class="copy">
+        <p class="eyebrow">Frame 04</p>
+        <h3>You review every draft.</h3>
+        <p>Drafts wait in a review queue with the photo, the caption and the platform. Change the words, approve, or skip. Nothing leaves the queue without your yes.</p>
+        <div class="split"><div><b>You</b>Read each draft, fix the words, then approve or skip.</div><div><b>On its own</b>Keeps every draft waiting. Nothing is posted.</div></div>
+        <div class="decide"><b>Your decision</b>Approve, edit or skip every post.</div>      </div>
+      <div class="screen">
+        <div class="screen-bar"><strong>Review queue</strong><span class="mono">Draft 1 of 3</span></div>
+        <div class="draft">
+          <div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc5"/></svg></div>
+          <div>
+            <label class="mono" for="cap">Instagram caption</label>
+            <textarea id="cap">Golden hour and nowhere else to be. Some sessions are just about slowing down.</textarea>
+            <div class="actions">
+              <button type="button" class="btn primary" id="approve" aria-pressed="false">Approve</button>
+              <button type="button" class="btn" id="skip">Skip</button>
+            </div>
+          </div>
+        </div>
+        <p class="status" id="status" aria-live="polite">Waiting for your review. Try editing the words.</p>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+      <div class="copy">
+        <p class="eyebrow">Frame 05</p>
+        <h3>Approved posts go out where and when you choose.</h3>
+        <p>After you approve, the post is sent to the scheduler or platform you already use and goes out at the time you pick. Drafts you skip stay in the queue for later.</p>
+        <div class="split"><div><b>You</b>Pick the days and times.</div><div><b>On its own</b>Sends each approved post out at the time you chose.</div></div>
+        <div class="decide"><b>Your decision</b>Which platforms, and which days and times.</div>      </div>
+      <div class="screen">
+        <div class="screen-bar"><strong>Next week</strong><span class="mono">3 scheduled</span></div>
+        <div class="week">
+          <div class="slot"><div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc2"/></svg></div><div class="meta"><b>Mon 10:30</b><span>Instagram</span></div></div>
+          <div class="slot"><div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc4"/></svg></div><div class="meta"><b>Wed 12:00</b><span>Facebook</span></div></div>
+          <div class="slot"><div class="tile"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc6"/></svg></div><div class="meta"><b>Fri 09:00</b><span>Instagram</span></div></div>
+        </div>
+        <p class="screen-note">Example schedule. Platforms and times are yours to set.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="prev">Previous</button>
+      <button type="button" class="btn primary" id="next">Next step</button>
+      <span class="step-count" id="stepCount">Step 1 of 5</span>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="open">
+    <div class="close">
+      <div class="card">
+        <p class="eyebrow">Before anything gets built</p>
+        <h3 id="open">Is this what you meant?</h3>
+        <p>A few answers would help most.</p>
+        <ul class="checks">
+          <li><span>Which gallery do you deliver photos through?</span></li>
+          <li><span>Do you pick the favourites yourself, or do your clients?</span></li>
+          <li><span>Which platforms do you post on, and do you use a scheduler such as Buffer or Later?</span></li>
+          <li><span>Does this match your idea of favouriting photos and getting drafts to review? What would you change?</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">What the writing assistant needs</p>
+        <h3>Samples of your own words.</h3>
+        <p>The more of your real writing it sees, the more the drafts sound like you. You decide what is shared.</p>
+        <ul class="checks plain">
+          <li><span>Blog posts you are proud of</span></li>
+          <li><span>Captions you have already published</span></li>
+          <li><span>Emails or messages that show how you talk to clients</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Concept preview by Shir, Edmonton. Photos and captions are placeholders.</span>
+    <span>Nothing on this page posts anywhere.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var frames=[].slice.call(document.querySelectorAll('.frame'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('stepCount');
+  var cur=0;
+  function go(i,user){
+    cur=Math.max(0,Math.min(frames.length-1,i));
+    frames.forEach(function(f,k){var on=k===cur;f.setAttribute('aria-selected',on?'true':'false');f.tabIndex=on?0:-1;});
+    panels.forEach(function(p,k){p.hidden=k!==cur;});
+    prev.disabled=cur===0;next.disabled=cur===frames.length-1;
+    count.textContent='Step '+(cur+1)+' of '+frames.length;
+    if(user){try{frames[cur].scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}}
+  }
+  frames.forEach(function(f,k){f.addEventListener('click',function(){go(k,true);});});
+  prev.addEventListener('click',function(){go(cur-1,true);});
+  next.addEventListener('click',function(){go(cur+1,true);});
+  document.addEventListener('keydown',function(e){
+    var t=e.target&&e.target.tagName;
+    if(t==='TEXTAREA'||t==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'){go(cur+1,true);frames[cur].focus();}
+    if(e.key==='ArrowLeft'){go(cur-1,true);frames[cur].focus();}
+  });
+  go(0,false);
+
+  var hearts=[].slice.call(document.querySelectorAll('.heart'));
+  var favCount=document.getElementById('favCount');
+  function recount(){
+    var n=hearts.filter(function(h){return h.getAttribute('aria-pressed')==='true';}).length;
+    favCount.textContent=n+(n===1?' favourite':' favourites');
+  }
+  hearts.forEach(function(h){h.addEventListener('click',function(){
+    h.setAttribute('aria-pressed',h.getAttribute('aria-pressed')==='true'?'false':'true');recount();
+  });});
+
+  var voiceBtns=[].slice.call(document.querySelectorAll('[data-voice]'));
+  var caps=[].slice.call(document.querySelectorAll('[data-cap]'));
+  var art=document.querySelector('#voiceArt use');
+  var scenes=['#sc3','#sc4'];
+  voiceBtns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-voice');
+    voiceBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    caps.forEach(function(c){c.hidden=c.getAttribute('data-cap')!==v;});
+    art.setAttribute('href',scenes[Number(v)]);
+  });});
+
+  var approve=document.getElementById('approve'),skip=document.getElementById('skip'),status=document.getElementById('status');
+  function setStatus(msg,good){status.textContent=msg;status.className='status'+(good?' good':'');}
+  approve.addEventListener('click',function(){
+    var on=approve.getAttribute('aria-pressed')==='true';
+    if(on){approve.setAttribute('aria-pressed','false');approve.textContent='Approve';setStatus('Back in the queue. Nothing will be scheduled.',false);}
+    else{approve.setAttribute('aria-pressed','true');approve.textContent='Approved';setStatus('Approved. This post can now be scheduled.',true);}
+  });
+  skip.addEventListener('click',function(){
+    approve.setAttribute('aria-pressed','false');approve.textContent='Approve';
+    setStatus('Skipped. It stays in the queue for another day.',false);
+  });
+})();
+</script>
+
+</body></html>
